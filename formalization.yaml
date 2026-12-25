@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Vizing's Theorem (OverfullConjecture.overfull_conjecture.variants.vizing)"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of Vizing's theorem (1964) matching verbatim
+    OverfullConjecture.overfull_conjecture.variants.vizing from google-deepmind/formal-conjectures:
+    every finite simple graph G satisfies maxDegree(G) <= chromaticIndex(G) <= maxDegree(G) + 1.
+    Proved via partial edge colorings, maximal Vizing fans, inductive fan-shifting, and
+    Kempe-chain switching in degree-<=2 bicolored subgraphs.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "On an estimate of the chromatic class of a p-graph"
+    authors:
+      - "Vadim G. Vizing"
+    type: "paper"
+    location: "Diskret. Analiz 3 (1964), 25-30"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Classical theorem bounding the chromatic index of every finite simple graph between
+      maxDegree(G) and maxDegree(G) + 1 via Vizing fans and Kempe chains.
+  - title: "formal-conjectures: FormalConjectures/Wikipedia/OverfullConjecture.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/OverfullConjecture.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/OverfullConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of OverfullConjecture.overfull_conjecture.variants.vizing
+      and SimpleGraph.chromaticIndex definitions.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Wikipedia/OverfullConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies OverfullConjecture.overfull_conjecture.variants.vizing and supporting definitions
+      verbatim from formal-conjectures and supplies a complete sorry-free Lean 4 / Mathlib proof.
+
+status:
+  scope: >-
+    Proves OverfullConjecture.overfull_conjecture.variants.vizing in full for all finite
+    simple graphs. Does not resolve the open Overfull Conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI agent formalized the partial-coloring, maximal-Vizing-fan, inductive-shifting, and
+        degree-<=2 Kempe-chain proof in Lean 4 / Mathlib, and verified compilation, axioms,
+        metadata schema, and 3-kernel Comparator checks locally.
+      cost:
+        wall_time: "under 30 minutes (2026-12-25)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer selected Wikipedia/OverfullConjecture.lean (vizing variant) from
+        formal-conjectures and reviewed the standalone Palomar repository before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author selected the problem, reviewed the packaged repository, and authorized
+    publication; the AI agent formalized the Lean 4 proof and ran local build and Comparator checks.
+
+fidelity:
+  divergences: >-
+    None known. The theorem statement and definitions in Challenge.lean are copied verbatim from
+    google-deepmind/formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, only standard axioms propext,
+    Classical.choice, Quot.sound) and checked via lake comparator (Lean, NanoDa, con-ron).
+
+alignment:
+  namespace: "OverfullConjecture"
+  statements:
+    - source: "Vizing (1964); formal-conjectures Wikipedia/OverfullConjecture.lean"
+      lean: "OverfullConjecture.overfull_conjecture.variants.vizing"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match with formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the formalized statement;
+  PalomarRegistry/PalomarTemplate for the repository template and verification checks.
